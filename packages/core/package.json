@@ -1,7 +1,24 @@
 {
-  "name": "@lifeline/core", "version": "0.1.0", "type": "module",
-  "exports": { ".": "./src/types.ts", "./alerts": "./src/alerts.ts", "./health": "./src/health.ts" },
-  "scripts": { "test": "vitest run", "probe": "tsx src/probe.ts" },
-  "dependencies": { "zod": "^3.24.1" },
-  "devDependencies": { "tsx": "^4.19.2", "typescript": "^5.7.2", "vitest": "^2.1.8" }
+  "name": "@lifeline/core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/types.ts",
+    "./alerts": "./src/alerts.ts",
+    "./health": "./src/health.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "probe": "tsx src/probe.ts"
+  },
+  "dependencies": {
+    "@ellipsis-labs/rise": "^0.13.0",
+    "@solana/web3.js": "1.98.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
 }

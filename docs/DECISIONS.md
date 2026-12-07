@@ -1,8 +1,8 @@
 # Decisions
 
-## 2026-12-07 — Guardian MODE A target
+## 2026-12-07 — Guardian MODE C (verified environment decision)
 
-Phoenix’s official on-chain-program documentation exposes typed delegated market-order CPI contexts and `hawkeye::ViewMargin`, whose return data can be decoded on-chain. This supports a full health-gated Guardian design. We therefore target **MODE A**. The public docs do not replace an executable fork test of authority delegation, account metas, reduce-only flags, and compute; deployment and MODE-A marketing are gated on that test passing.
+Phase 0.5 WSL probe produced no executable path or version for Anchor, Solana CLI, Surfpool, or Cargo. Therefore no LiteSVM/Surfpool delegated-order CPI test can be run in this environment. Per §6.2, the shipped mode is **MODE C: receipts-only**. `lifeline_guardian` must not claim or expose automated deleveraging. Phoenix’s documented CPI interfaces are promising but are not test evidence.
 
 ## 2026-12-07 — Integration fallback
 

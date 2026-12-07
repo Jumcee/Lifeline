@@ -1,3 +1,126 @@
-"use client";import {useSearchParams} from "next/navigation";import {useState} from "react";
-const demo={mark:142.8,liq:129.4,health:31,prob:18,buffer:186};
-export default function Dashboard(){const q=useSearchParams();const [shock,setShock]=useState(0);const d=demo;const mark=d.mark*(1+shock/100);const liquid=mark<=d.liq;const watch=q.get("watch");return <main><nav><a href="/">← Lifeline</a><b>HEALTH MONITOR</b><span className="status">● LIVE {q.get("demo")&&"· RECORDED DATA"}</span></nav>{watch&&<p className="banner">WATCH MODE · Rescue is disabled until this wallet connects.</p>}<div className="grid"><section className="panel gauge"><p>ACCOUNT HEALTH</p><strong className="number">{liquid?"0":d.health}%</strong><span className={liquid?"critical":"warning"}>{liquid?"LIQUIDATABLE":"WARNING"}</span><small>Cross-margin health · last update now</small></section><section className="panel"><p>SOL-PERP · LONG</p><div className="metrics"><label>MARK<b>${mark.toFixed(2)}</b></label><label>LIQ PRICE<b>${d.liq}</b></label><label>DISTANCE<b>{((mark-d.liq)/mark*100).toFixed(1)}%</b></label><label>15 MIN CHANCE<b>{liquid?"100":d.prob}%</b></label></div><p className="note">Volatility-based estimate; no drift, jumps, or funding changes.</p></section><section className="panel wide"><p>STRESS TEST <span className="simulation">SIMULATION</span></p><h2>What if SOL moves {shock}% now?</h2><input type="range" min="-30" max="30" step=".5" value={shock} onChange={e=>setShock(+e.target.value)}/><div className="chips">{[-5,-10,-20].map(x=><button key={x} onClick={()=>setShock(x)}>{x}%</button>)}</div><div className={liquid?"outcome bad":"outcome"}>At {shock}%: {liquid?"Liquidatable ✕":"Safe ✓"} · mark ${mark.toFixed(2)}</div></section><section className="panel wide"><p>RESCUE PLAN</p><div className="rescue"><div><b>Add collateral</b><strong>$64.00 USDC</strong><span>Locks capital; improves buffer.</span></div><div><b>Reduce exposure</b><strong>Close 28%</strong><span>Reduce-only market order.</span></div><a className="button" href="/rescue">Rescue now</a></div></section><section className="panel wide"><p>GUARDIAN · MODE A TARGET</p><p>Can reduce an allowed position within your caps when on-chain health is below your trigger. Cannot withdraw, open, or increase a position.</p><button disabled>Enable Guardian — local fork verification pending</button></section></div><footer>DATA STALE after 15 seconds · estimates only · not financial advice</footer></main>}
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
+interface TraderResponse {
+  source: "rest" | "recorded";
+  fetchedAt: number;
+  state: unknown;
+}
+
+function formatJson(value: unknown): string {
+  return JSON.stringify(value, null, 2);
+}
+
+export default function DashboardPage(): JSX.Element {
+  const search = useSearchParams();
+  const authority = search.get("watch") ?? "";
+  const demo = search.get("demo") === "1";
+  const [data, setData] = useState<TraderResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [shock, setShock] = useState(0);
+
+  useEffect(() => {
+    if (!authority && !demo) {
+      setLoading(false);
+      setError("Enter a Phoenix authority with ?watch=<public key> to load real data.");
+      return;
+    }
+
+    let cancelled = false;
+    const load = async (): Promise<void> => {
+      setLoading(true);
+      setError(null);
+      try {
+        const url = demo
+          ? "/demo/recorded.json"
+          : `/api/phoenix/trader?authority=${encodeURIComponent(authority)}`;
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Phoenix data request failed (${response.status})`);
+        }
+        const payload = (await response.json()) as TraderResponse;
+        if (!cancelled) {
+          setData(payload);
+        }
+      } catch (cause) {
+        if (!cancelled) {
+          setError(cause instanceof Error ? cause.message : "Unknown data error");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+    void load();
+    const id = demo ? undefined : window.setInterval(() => void load(), 5_000);
+    return () => {
+      cancelled = true;
+      if (id !== undefined) window.clearInterval(id);
+    };
+  }, [authority, demo]);
+
+  const sourceLabel = useMemo(() => {
+    if (demo) return "RECORDED DATA";
+    if (data?.source === "rest") return "REST POLLING · REAL PHOENIX RESPONSE";
+    return "DISCONNECTED";
+  }, [data?.source, demo]);
+
+  return (
+    <main>
+      <nav>
+        <a href="/">← Lifeline</a>
+        <b>HEALTH MONITOR</b>
+        <span className={data ? "status" : "critical"}>{sourceLabel}</span>
+      </nav>
+      {demo && (
+        <p className="banner">
+          RECORDED DATA — this route only loads a saved, real Phoenix snapshot. No snapshot is bundled yet.
+        </p>
+      )}
+      {loading && <section className="panel">Loading Phoenix trader state…</section>}
+      {error && (
+        <section className="panel">
+          <p className="critical">DATA UNAVAILABLE</p>
+          <p>{error}</p>
+          <p className="note">No portfolio, price, health, or rescue number is fabricated when Phoenix data is unavailable.</p>
+        </section>
+      )}
+      {data && (
+        <>
+          <section className="panel">
+            <p>RAW PHOENIX TRADER STATE</p>
+            <p className="note">
+              Received {new Date(data.fetchedAt).toLocaleString()}. Margin presentation is held back until the Rise
+              margin-calculator adapter has verified this account’s input shape.
+            </p>
+            <pre className="raw-data">{formatJson(data.state)}</pre>
+          </section>
+          <section className="panel">
+            <p>STRESS TEST</p>
+            <span className="simulation">DISABLED UNTIL PHOENIX MARGIN INPUTS ARE VERIFIED</span>
+            <input
+              aria-label="Stress shock"
+              type="range"
+              min="-30"
+              max="30"
+              step="0.5"
+              value={shock}
+              onChange={(event) => setShock(Number(event.target.value))}
+              disabled
+            />
+            <p className="note">Requested shock: {shock}% (not evaluated).</p>
+          </section>
+        </>
+      )}
+      <section className="panel">
+        <p>GUARDIAN · MODE C</p>
+        <p>Receipts-only. It cannot trade, reduce, open, increase, or withdraw.</p>
+      </section>
+      <footer>Never treat estimates as guarantees. Not financial advice.</footer>
+    </main>
+  );
+}
