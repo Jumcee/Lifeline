@@ -1,0 +1,1 @@
+import "./styles.css"; import type {Metadata} from "next"; export const metadata:Metadata={title:"Lifeline | Phoenix liquidation protection",description:"Know before liquidation. Act in one signed transaction."}; export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}

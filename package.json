@@ -1,0 +1,14 @@
+{
+  "name": "lifeline",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @lifeline/web dev",
+    "test": "pnpm --filter @lifeline/core test",
+    "probe": "pnpm --filter @lifeline/core probe",
+    "keeper:dev": "pnpm --filter @lifeline/keeper dev",
+    "keeper:simulate": "pnpm --filter @lifeline/keeper simulate",
+    "program:test": "anchor test --skip-local-validator",
+    "program:deploy": "anchor deploy"
+  }
+}

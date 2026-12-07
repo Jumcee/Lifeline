@@ -1,0 +1,1 @@
+{"name":"@lifeline/keeper","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"tsx src/index.ts","simulate":"tsx src/simulate.ts"},"dependencies":{"@lifeline/core":"workspace:*","fastify":"^5.1.0","tweetnacl":"^1.0.3"},"devDependencies":{"tsx":"^4.19.2","typescript":"^5.7.2"}}

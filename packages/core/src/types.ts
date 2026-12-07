@@ -1,0 +1,4 @@
+export type Severity = "OK" | "WATCH" | "WARNING" | "CRITICAL";
+export interface PositionHealth { authority:string; subaccountIndex:number; symbol:string; side:"long"|"short"; sizeBase:number; entryPrice?:number; markPrice:number; liqPrice:number|null; distanceToLiqPct:number|null; effectiveCollateralUsd:number; maintenanceMarginUsd:number; bufferUsd:number; healthPct:number; riskTier:0|1|2|3|4|5; liqProb15m:number|null; severity:Severity; collateralKind:"usdc"|"spot"; computedAtSlot:number; computedAtMs:number; stale:boolean }
+export interface RiskSnapshot { collateral:number; maintenance:number; mark:number; liqPrice:number|null; riskTier:number; symbol:string; side:"long"|"short"; size:number; updatedAtMs:number; slot:number; }
+export interface RescueOption { kind:"add_collateral"|"reduce"; amountUsdc?:number; closeFraction?:number; newLiqPrice:number|null; newDistancePct:number|null; newProb:number|null; feasible:boolean }

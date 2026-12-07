@@ -1,0 +1,7 @@
+{
+  "name": "@lifeline/core", "version": "0.1.0", "type": "module",
+  "exports": { ".": "./src/types.ts", "./alerts": "./src/alerts.ts", "./health": "./src/health.ts" },
+  "scripts": { "test": "vitest run", "probe": "tsx src/probe.ts" },
+  "dependencies": { "zod": "^3.24.1" },
+  "devDependencies": { "tsx": "^4.19.2", "typescript": "^5.7.2", "vitest": "^2.1.8" }
+}

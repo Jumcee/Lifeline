@@ -1,0 +1,9 @@
+[features]
+seeds = false
+[programs.localnet]
+lifeline_guardian = "11111111111111111111111111111111"
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+[scripts]
+test = "cargo test"
