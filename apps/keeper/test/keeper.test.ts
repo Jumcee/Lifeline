@@ -395,6 +395,22 @@ describe("keeper HTTP API", () => {
         expect(body.sent).toBe(true);
         expect(body.message).toContain("[SIMULATED PRICE]");
         expect(telegram.calls).toHaveLength(1);
+
+        store.unlinkTelegram(authority);
+        const unlinked = await app.inject({
+          method: "POST",
+          url: "/simulate",
+          payload: { authority },
+        });
+        const unlinkedBody = unlinked.json() as {
+          sent: boolean;
+          reason: string;
+          message: string;
+        };
+        expect(unlinkedBody.sent).toBe(false);
+        expect(unlinkedBody.reason).toContain("no Telegram chat linked");
+        expect(unlinkedBody.message).toContain("[SIMULATED PRICE]");
+        expect(telegram.calls).toHaveLength(1);
       } finally {
         await app.close();
       }
