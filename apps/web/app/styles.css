@@ -683,3 +683,75 @@ footer {
     flex-basis: calc(50% - 12px);
   }
 }
+
+.sim-result {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.sim-result h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.instruction-list {
+  margin: 12px 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.instruction-list code {
+  color: var(--ink);
+}
+
+.logs {
+  max-height: 280px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font: 0.72rem/1.45 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.replay-headline {
+  margin: 22px 0 14px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.replay-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.replay-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font: 0.78rem var(--mono);
+}
+
+.replay-table th,
+.replay-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.replay-table th {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

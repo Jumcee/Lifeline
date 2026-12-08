@@ -6,9 +6,14 @@ import {
 } from "../src/probability";
 import { evaluateHealth, evaluatePortfolio, severityFor } from "../src/health";
 import { transition, type AlertState } from "../src/alerts";
-import { stress, stressPortfolio, findAccountLiquidationPrice } from "../src/stress";
+import {
+  stress,
+  stressPortfolio,
+  findAccountLiquidationPrice,
+} from "../src/stress";
 import { planRescue } from "../src/rescue";
-import { largestFifteenMinuteDrop } from "../src/replay";
+import { toWeb3Instruction } from "../src/rescue-tx";
+import { largestFifteenMinuteDrop, replayPosition } from "../src/replay";
 import { findLiquidationPrice } from "../src/liquidation";
 import type { AccountInput, MarketParams, PositionInput } from "../src/types";
 
@@ -67,18 +72,10 @@ describe("probability", () => {
 
   it("matches barrier-touch reference values", () => {
     const d = Math.abs(Math.log(90 / 100));
-    const oneSigma = liquidationProbability(
-      100,
-      90,
-      d / Math.sqrt(15),
-    );
+    const oneSigma = liquidationProbability(100, 90, d / Math.sqrt(15));
     expect(oneSigma).toBeCloseTo(0.317, 2);
 
-    const twoSigma = liquidationProbability(
-      100,
-      90,
-      d / (2 * Math.sqrt(15)),
-    );
+    const twoSigma = liquidationProbability(100, 90, d / (2 * Math.sqrt(15)));
     expect(twoSigma).toBeCloseTo(0.046, 2);
   });
 
@@ -257,9 +254,7 @@ describe("rescue planner", () => {
     expect(add?.feasible).toBe(true);
     expect(reduce?.feasible).toBe(true);
     expect(add?.amountUsdc).toBeGreaterThan(0);
-    expect(add?.newHealthPct).toBeGreaterThanOrEqual(
-      plan.target.minHealthPct,
-    );
+    expect(add?.newHealthPct).toBeGreaterThanOrEqual(plan.target.minHealthPct);
     expect(add?.newDistancePct ?? 1).toBeGreaterThanOrEqual(
       plan.target.minDistancePct,
     );
@@ -271,8 +266,7 @@ describe("rescue planner", () => {
     const plan = planRescue(unhealthy, { SOL: 0.01 }, 10);
     expect(plan.recommended).toBe("reduce");
     expect(
-      plan.options.find((option) => option.kind === "add_collateral")
-        ?.feasible,
+      plan.options.find((option) => option.kind === "add_collateral")?.feasible,
     ).toBe(false);
   });
 
@@ -336,7 +330,11 @@ describe("alerts", () => {
   });
 
   it("does not remind while OK", () => {
-    const result = transition({ severity: "OK", reminders: 0 }, "OK", 10_000_000);
+    const result = transition(
+      { severity: "OK", reminders: 0 },
+      "OK",
+      10_000_000,
+    );
     expect(result.event).toBeUndefined();
   });
 });
@@ -363,5 +361,104 @@ describe("replay and liquidation search", () => {
     const liq = findLiquidationPrice(100, (price) => price < 50);
     expect(liq).not.toBeNull();
     expect(liq!).toBeCloseTo(50, 4);
+  });
+});
+
+describe("rescue transaction instruction conversion", () => {
+  it("maps @solana/kit bitflag roles onto web3.js signer/writable flags", () => {
+    const instruction = toWeb3Instruction({
+      programAddress: "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      accounts: [
+        {
+          address: "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+          role: 0,
+        },
+        {
+          address: "GdxfTLSsdSY37G6fZoYtdGDSfgFnbT2EmRpuePZxWShS",
+          role: 1,
+        },
+        {
+          address: "TEY5zgBjT247DQ5n9EiHrLmHW6TZmxRFRqLqGf4FQNQ",
+          role: 2,
+        },
+        {
+          address: "J7cQBzPGC68ePJj2NCS6uQdg5t9yLmQp4zvNmsCZNbrH",
+          role: 3,
+        },
+      ],
+      data: Uint8Array.from([7, 8, 9]),
+    });
+
+    expect(instruction.keys.map((key) => key.isSigner)).toEqual([
+      false,
+      false,
+      true,
+      true,
+    ]);
+    expect(instruction.keys.map((key) => key.isWritable)).toEqual([
+      false,
+      true,
+      false,
+      true,
+    ]);
+    expect(Array.from(instruction.data)).toEqual([7, 8, 9]);
+    expect(instruction.programId.toBase58()).toBe(
+      "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+    );
+  });
+
+  it("rejects an instruction without a program address", () => {
+    expect(() =>
+      toWeb3Instruction({
+        programAddress: "",
+        accounts: [],
+        data: new Uint8Array(),
+      }),
+    ).toThrow(/program address/);
+  });
+});
+
+describe("historical position replay", () => {
+  const minute = 60_000;
+  const start = Date.UTC(2026, 11, 4, 22, 30);
+  const crash = [100, 99, 97, 94, 95].map((price, index) => ({
+    time: start + index * minute,
+    open: price,
+    high: price,
+    low: price,
+    close: price,
+  }));
+  const config = {
+    symbol: "SOL",
+    side: "long" as const,
+    entryPrice: 100,
+    notionalUsd: 8_000,
+    leverage: 10,
+  };
+
+  it("liquidates the simulated position and reports alert lead time", () => {
+    const result = replayPosition(crash, config);
+    expect(result.liquidation?.time).toBe(start + 3 * minute);
+    expect(result.firstAlert?.time).toBe(start + 2 * minute);
+    expect(result.firstAlert?.severity).toBe("WATCH");
+    expect(result.leadTimeMinutes).toBe(1);
+    expect(result.drop?.percent).toBeCloseTo(-0.06, 6);
+    expect(result.headline).toContain("liquidated");
+  });
+
+  it("is deterministic and survives a shallow window", () => {
+    const shallow = [100, 99.5, 99, 99.5].map((price, index) => ({
+      time: start + index * minute,
+      open: price,
+      high: price,
+      low: price,
+      close: price,
+    }));
+    const first = replayPosition(shallow, config);
+    const second = replayPosition(shallow, config);
+    expect(first.liquidation).toBeNull();
+    expect(first.headline).toContain("survived");
+    expect(first.path).toEqual(second.path);
+    expect(first.firstAlert?.time).toBeUndefined();
   });
 });

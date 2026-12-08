@@ -11,6 +11,7 @@
     "./probability": "./src/probability.ts",
     "./replay": "./src/replay.ts",
     "./rescue": "./src/rescue.ts",
+    "./rescue-tx": "./src/rescue-tx.ts",
     "./solana-adapter": "./src/solana-adapter.ts",
     "./stress": "./src/stress.ts"
   },
