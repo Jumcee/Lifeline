@@ -7,7 +7,11 @@ export const metadata: Metadata = {
   description: "Know before liquidation. Act in one signed transaction.",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }): JSX.Element {
+export default function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}): JSX.Element {
   return (
     <html lang="en">
       <body>

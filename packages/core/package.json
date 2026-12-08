@@ -5,11 +5,19 @@
   "exports": {
     ".": "./src/types.ts",
     "./alerts": "./src/alerts.ts",
-    "./health": "./src/health.ts"
+    "./health": "./src/health.ts",
+    "./liquidation": "./src/liquidation.ts",
+    "./phoenix": "./src/phoenix.ts",
+    "./probability": "./src/probability.ts",
+    "./replay": "./src/replay.ts",
+    "./rescue": "./src/rescue.ts",
+    "./solana-adapter": "./src/solana-adapter.ts",
+    "./stress": "./src/stress.ts"
   },
   "scripts": {
     "test": "vitest run",
-    "probe": "tsx src/probe.ts"
+    "probe": "tsx src/probe.ts",
+    "record": "tsx src/record.ts"
   },
   "dependencies": {
     "@ellipsis-labs/rise": "^0.13.0",

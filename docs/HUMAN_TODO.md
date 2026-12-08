@@ -1,10 +1,9 @@
-# Human inputs needed
+# Human inputs and release gates
 
-- Fund and register a tiny Phoenix demo wallet with USDC, SOL fees, and a small SOL-PERP position.
-- Provide a reliable Solana RPC endpoint if public RPC proves insufficient.
-- Create a Telegram bot and provide its token through `TELEGRAM_BOT_TOKEN`.
-- Fund a low-balance keeper key and a program deployer only when ready to deploy.
-- Install Solana CLI, Anchor, and Phoenix LiteSVM fixtures; then run the Guardian delegation/CPI fork test before enabling MODE A.
-- Provide a public Phoenix authority with an open position so the live health/liquidation adapter can be validated against a real account and saved as a recorded snapshot.
-- Provide a funded wallet only when ready to test a real USDC rescue. Lifeline will not auto-send a transaction.
-- Configure hosting environment variables and complete the real rescue, phone test, video, and hackathon submission.
+- **Rotate the Telegram bot token.** A token was committed in an earlier `.env.example` revision and remains in git history. It has been removed from the working tree and moved to the ignored `.env`, but only @BotFather can revoke it.
+- **Vercel deploy:** authenticate the Vercel CLI or provide `VERCEL_TOKEN` (and team/org). No deployment has been made yet.
+- **Phone test:** open the deployed URL at 390px with Solflare/Phantom, or use Watch mode. Record the screen for the demo.
+- **Telegram chat:** link a real chat with `/start <token>` from the keeper. Without a `chat_id`, the bot can build messages but cannot deliver them.
+- **Mainnet fork toolchain:** install Cargo, Solana CLI, Anchor and Surfpool (or LiteSVM fixtures) to run the Phase 0.5 delegated-order/CPI spike. No Solana/Anchor binaries exist in this environment, which is why Guardian ships as MODE C.
+- **Real rescue transaction:** only needed for the “real mainnet tx” checklist item. It is intentionally skipped in zero-funds mode; the UI builds and simulates instead.
+- **Submission:** upload the video, set the GitHub/live-demo links, and save the hackathon form before the deadline.
