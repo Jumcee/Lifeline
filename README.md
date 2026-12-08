@@ -6,7 +6,7 @@ Lifeline is a non-custodial risk layer for Phoenix perpetuals on Solana. It turn
 
 Built during the Solana hackathon. Unaudited. Tested with real Phoenix data where stated below; every simulated or recorded result is labelled.
 
-**Live demo:** not yet public. Vercel authentication is an outstanding human gate; the local production build passes. The repository, recorded demo and local run instructions are usable without a deployed URL.
+**Live demo:** https://lifeline-tan-eta.vercel.app/
 
 ## What is real, and what is simulated
 
