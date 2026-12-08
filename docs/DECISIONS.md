@@ -26,3 +26,11 @@ Phase 0.5 WSL probe produced no executable path or version for Anchor, Solana CL
 ## 2026-12-07 — Integration fallback
 
 The dashboard is designed to retain watch/demo mode and the pure risk engine when no funded registered Phoenix account, RPC key, or wallet is available. Rescue is deliberately user-signed and is never auto-sent.
+
+## 2026-12-08 — Keeper transport, storage and simulation
+
+- The keeper evaluates registered wallets by polling the verified Phoenix REST snapshot every 5 seconds (one evaluation at a time, capped at 50 policies) instead of holding a WS subscription. A failed fetch is retried on the next pass and never produces an alert or a recovered message; alert state is persisted only for real snapshots.
+- `apps/keeper` uses a JSON-file fallback written atomically through `DATABASE_PATH` + `.json` because the spec allows it when `better-sqlite3` is unavailable. Policies, hysteresis state and Telegram chat bindings survive restarts, so a CRITICAL escalation is not sent twice after a restart.
+- Policy registration and deletion require a wallet `signMessage` signature over text containing the authority and a numeric timestamp, rejected after 5 minutes or more than 60 seconds in the future. Telegram link tokens are one-time, expire after 10 minutes, and are consumed by the bot's `/start <token>` command.
+- Telegram uses the raw Bot API with long polling, not a webhook or `grammy`. Without a linked chat the keeper still evaluates and renders the full message but reports `sent: false` and the reason; it never claims delivery.
+- `pnpm keeper:simulate` loads a real Phoenix snapshot, applies a clearly labelled synthetic mark shock, then runs the same `revalueAccount` → `evaluatePortfolio` → `planRescue` path as the dashboard. The message always starts with `[SIMULATED PRICE]`; the endpoint never writes a price to Phoenix or signs a transaction.

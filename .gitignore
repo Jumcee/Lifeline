@@ -5,6 +5,7 @@ coverage/
 .env
 .env.local
 data/*.db
+data/*.json
 target/
 .anchor/
 *.tsbuildinfo

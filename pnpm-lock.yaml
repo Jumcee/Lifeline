@@ -17,6 +17,9 @@ importers:
       '@lifeline/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@solana/web3.js':
+        specifier: 1.98.4
+        version: 1.98.4(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
       fastify:
         specifier: ^5.1.0
         version: 5.12.8
@@ -24,12 +27,18 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3
     devDependencies:
+      '@types/node':
+        specifier: ^22.10.2
+        version: 22.20.7
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.20.7)(terser@5.51.4)
 
   apps/web:
     dependencies:
@@ -78,7 +87,7 @@ importers:
     dependencies:
       '@ellipsis-labs/rise':
         specifier: ^0.13.0
-        version: 0.13.0(@types/react@18.3.32)(bufferutil@4.2.0)(react@18.3.1)(typescript@5.9.3)(utf-8-validate@6.1.0)
+        version: 0.13.0(@types/react@18.3.32)(bufferutil@4.2.0)(react@18.3.1)(typescript@5.9.3)
       '@solana/web3.js':
         specifier: 1.98.4
         version: 1.98.4(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
@@ -3191,11 +3200,11 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@ellipsis-labs/rise@0.13.0(@types/react@18.3.32)(bufferutil@4.2.0)(react@18.3.1)(typescript@5.9.3)(utf-8-validate@6.1.0)':
+  '@ellipsis-labs/rise@0.13.0(@types/react@18.3.32)(bufferutil@4.2.0)(react@18.3.1)(typescript@5.9.3)':
     dependencies:
       '@noble/hashes': 2.5.0
       '@scure/base': 2.4.0
-      '@solana/kit': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
+      '@solana/kit': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)
       '@solana/sysvars': 8.6.0(typescript@5.9.3)
       fzstd: 0.1.1
       xstate: 5.33.5
@@ -3998,7 +4007,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/kit@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)':
+  '@solana/kit@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)':
     dependencies:
       '@solana/accounts': 8.6.0(typescript@5.9.3)
       '@solana/addresses': 8.6.0(typescript@5.9.3)
@@ -4018,12 +4027,12 @@ snapshots:
       '@solana/rpc-api': 8.6.0(typescript@5.9.3)
       '@solana/rpc-parsed-types': 8.6.0(typescript@5.9.3)
       '@solana/rpc-spec-types': 8.6.0(typescript@5.9.3)
-      '@solana/rpc-subscriptions': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
+      '@solana/rpc-subscriptions': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)
       '@solana/rpc-types': 8.6.0(typescript@5.9.3)
       '@solana/signers': 8.6.0(typescript@5.9.3)
       '@solana/subscribable': 8.6.0(typescript@5.9.3)
       '@solana/sysvars': 8.6.0(typescript@5.9.3)
-      '@solana/transaction-confirmation': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
+      '@solana/transaction-confirmation': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)
       '@solana/transaction-introspection': 8.6.0(typescript@5.9.3)
       '@solana/transaction-messages': 8.6.0(typescript@5.9.3)
       '@solana/transactions': 8.6.0(typescript@5.9.3)
@@ -4306,7 +4315,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@solana/rpc-subscriptions-channel-websocket@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)':
+  '@solana/rpc-subscriptions-channel-websocket@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)':
     dependencies:
       '@solana/errors': 8.6.0(typescript@5.9.3)
       '@solana/functional': 8.6.0(typescript@5.9.3)
@@ -4357,7 +4366,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/rpc-subscriptions@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)':
+  '@solana/rpc-subscriptions@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)':
     dependencies:
       '@solana/errors': 8.6.0(typescript@5.9.3)
       '@solana/fast-stable-stringify': 8.6.0(typescript@5.9.3)
@@ -4365,7 +4374,7 @@ snapshots:
       '@solana/promises': 8.6.0(typescript@5.9.3)
       '@solana/rpc-spec-types': 8.6.0(typescript@5.9.3)
       '@solana/rpc-subscriptions-api': 8.6.0(typescript@5.9.3)
-      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
+      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)
       '@solana/rpc-subscriptions-spec': 8.6.0(typescript@5.9.3)
       '@solana/rpc-transformers': 8.6.0(typescript@5.9.3)
       '@solana/rpc-types': 8.6.0(typescript@5.9.3)
@@ -4571,7 +4580,7 @@ snapshots:
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/transaction-confirmation@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)':
+  '@solana/transaction-confirmation@8.6.0(bufferutil@4.2.0)(typescript@5.9.3)':
     dependencies:
       '@solana/addresses': 8.6.0(typescript@5.9.3)
       '@solana/codecs-strings': 8.6.0(typescript@5.9.3)
@@ -4579,7 +4588,7 @@ snapshots:
       '@solana/keys': 8.6.0(typescript@5.9.3)
       '@solana/promises': 8.6.0(typescript@5.9.3)
       '@solana/rpc': 8.6.0(typescript@5.9.3)
-      '@solana/rpc-subscriptions': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.1.0)
+      '@solana/rpc-subscriptions': 8.6.0(bufferutil@4.2.0)(typescript@5.9.3)
       '@solana/rpc-types': 8.6.0(typescript@5.9.3)
       '@solana/transaction-messages': 8.6.0(typescript@5.9.3)
       '@solana/transactions': 8.6.0(typescript@5.9.3)

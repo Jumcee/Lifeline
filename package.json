@@ -4,7 +4,7 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "pnpm --filter @lifeline/web dev",
-    "test": "pnpm --filter @lifeline/core test",
+    "test": "pnpm --filter @lifeline/core test && pnpm --filter @lifeline/keeper test",
     "probe": "pnpm --filter @lifeline/core probe",
     "keeper:dev": "pnpm --filter @lifeline/keeper dev",
     "keeper:simulate": "pnpm --filter @lifeline/keeper simulate",

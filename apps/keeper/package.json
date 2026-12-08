@@ -5,15 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "tsx src/index.ts",
-    "simulate": "tsx src/simulate.ts"
+    "simulate": "tsx src/simulate.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@lifeline/core": "workspace:*",
+    "@solana/web3.js": "1.98.4",
     "fastify": "^5.1.0",
     "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
+    "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }
