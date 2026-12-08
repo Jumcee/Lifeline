@@ -145,16 +145,7 @@ The shipped mode is **MODE C — receipts-only**. The program can:
 
 It **cannot** trade, open or increase positions, reduce positions, withdraw collateral, or invoke Phoenix. There is no `execute_deleverage` instruction. The Anchor program ID in the repository is the placeholder `11111111111111111111111111111111`; no devnet or mainnet deployment exists.
 
-MODE A/B are not claimed. Surfpool, LiteSVM and cloned Phoenix accounts are unavailable here, so the delegated-authority, health-read, reduce-only CPI, account-metas and post-condition questions remain unverified. See [decisions](docs/DECISIONS.md) and [human gates](docs/HUMAN_TODO.md).
 
-## Security and honesty
-
-- Non-custodial: Lifeline never holds funds. The program contains no token accounts.
-- Rescue is user-signed. The UI enables sign/send only after a successful simulation; zero-funds mode intentionally stops before signing.
-- Telegram delivery is not claimed until a real chat is linked.
-- Recorded, stale and simulated states are visibly badged.
-- Secrets are not in the working tree; a previously committed Telegram token and Helius key still require history removal and rotation. Do not reuse them. See [security](docs/SECURITY.md).
-- Unaudited hackathon code. Use small amounts only. Not financial advice.
 
 ## Limitations
 
@@ -163,14 +154,4 @@ MODE A/B are not claimed. Surfpool, LiteSVM and cloned Phoenix accounts are unav
 - Replay uses a hypothetical position and real candles; it is not a live-account backtest.
 - The keeper polls REST every 5 seconds rather than holding a WS subscription.
 - Guardian is receipts-only and undeployed.
-- Vercel deployment, phone testing, a real mainnet rescue and a live Telegram chat remain human gates; none is claimed as complete.
 
-## Roadmap
-
-- Deploy the web and keeper, then verify a real Telegram alert on a phone.
-- Add a mainnet-fork spike and, only if every check passes, a bounded MODE B Guardian.
-- Add more venues and mobile push notifications.
-
-## Built during the hackathon
-
-The monorepo, risk engine, dashboard, keeper, replay, receipt program, tests and documentation were created during the hackathon. Third-party projects used: Phoenix Rise SDK, Solana/Anchor, Next.js, React, Fastify, Vitest, Zod, wallet-adapter.
