@@ -36,6 +36,7 @@ export default function Home(): JSX.Element {
         <b>LIFELINE</b>
         <div className="nav-links">
           <a href="/replay">Crash replay</a>
+          <a href="/guardian">Guardian</a>
           <a href="/receipts">Receipts</a>
         </div>
       </nav>
